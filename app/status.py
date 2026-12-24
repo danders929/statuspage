@@ -33,7 +33,7 @@ def render_page(results):
         f"<li>{'UP' if up else 'DOWN'} - {html.escape(url)} ({secs:.2f}s)</li>"
         for url, up, secs in results
     )
-    return f"<h1>Status page</h1><ul>{rows}</ul><p>Version: {VERSION}</p>"
+    return f"<h1>My Status page</h1><ul>{rows}</ul><p>Version: {VERSION}</p>"
 
 
 def render_metrics(results):

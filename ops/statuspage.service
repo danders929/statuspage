@@ -1,0 +1,17 @@
+[Unit]
+Description=Status page
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=statuspage
+EnvironmentFile=/etc/statuspage.env
+ExecStart=/usr/bin/python3 /opt/statuspage/status.py
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
