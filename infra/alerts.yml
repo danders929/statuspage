@@ -1,0 +1,13 @@
+groups:
+  - name: statuspage
+    rules:
+      - alert: TargetDown
+        expr: target_up == 0
+        for: 1m
+        annotations:
+          summary: "{{ $labels.url }} is down"
+      - alert: StatusPageDown
+        expr: up{job="statuspage"} == 0
+        for: 1m
+        annotations:
+          summary: "The status page itself is not responding"
