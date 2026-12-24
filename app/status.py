@@ -30,7 +30,7 @@ def check_all():
 
 def render_page(results):
     rows = "".join(
-        f"<li>{'UP' if up else 'DOWN'} - {html.escape(url)} ({secs:.2f}s)</li>"
+        f"<li>{'OK' if up else 'DOWN'} - {html.escape(url)} ({secs:.2f}s)</li>"
         for url, up, secs in results
     )
     return f"<h1>My Status page</h1><ul>{rows}</ul><p>Version: {VERSION}</p>"
